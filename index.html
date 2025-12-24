@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+ <html lang="ru">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>дикие животные</title>
+ </head>
+ <body>
+     <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f0fdf4;
+            color: #333;
+        }
+
+        header {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #40916c;
+            position: sticky;
+            top: 0;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #52b788;
+        }
+
+        
+        .page {
+            display: none;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s;
+        }
+
+        
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #d8f3dc;
+        }
+
+        h1 { color: #1b4332; }
+        h2 { color: #2d6a4f; margin-top: 0; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer { text-align: center; padding: 20px; font-size: 0.9rem; color: #777; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Мир Диких Животных</h1>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">Главная</button>
+    <button onclick="showPage('forest')"></button>
+    <button onclick="showPage('savanna')">Животные саванны</button>
+</nav>
+
+<div id="home" class="page active">
+    <div style="text-align: center;">
+        <h2>Добро пожаловать, юный зоолог!</h2>
+        <p>Наша планета полна удивительных существ. С помощью этого сайта ты сможешь заглянуть в самые разные уголки Земли.</p>
+        <img src="https://img.freepik.com/free-vector/flat-world-animal-day-background_23-2149054324.jpg" style="width: 100%; max-width: 500px; border-radius: 20px;">
+        <p><b>Выбери раздел в меню сверху, чтобы начать изучение!</b></p>
+    </div>
+</div>
+
+<div id="forest" class="page">
+    <h1> Хищники</h1>
+    
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?q=80&w=400&auto=format&fit=crop" alt="Медведь">
+        <div>
+            <h2>Белый медведь</h2>
+            <p>Это самый крупный хищник в мире. Они обитают в Арктике, Канаде.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1516934024742-b461fba47600?q=80&w=400&auto=format&fit=crop" alt="Лиса">
+        <div>
+            <h2>Рыжая лисица</h2>
+            <p>Лиса — очень умный и хитрый зверь. Её пушистый хвост не только для красоты: он помогает ей сохранять равновесие при беге и греет нос зимой.</p>
+        </div>
+    </div>
+</div>
+
+<div id="savanna" class="page">
+    <h1> Животные Саванны</h1>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=400&auto=format&fit=crop" alt="Лев">
+        <div>
+            <h2>Лев — Царь зверей</h2>
+            <p>Львы живут большими семьями, которые называются "прайды". Громкий рык льва можно услышать на расстоянии до 8 километров!</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?q=80&w=400&auto=format&fit=crop" alt="Слон">
+        <div>
+            <h2>Африканский слон</h2>
+            <p>Слоны — самые большие и сильные на суше. У них отличная память, и они очень заботятся друг о друге в стаде.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2024 Моя первая энциклопедия животных</p>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+        
+        document.getElementById(pageId).classList.add('active');
+        
+        
+        window.scrollTo(0, 0);
+    }
+</script>
+
+    
+ </body>
+ </html>
